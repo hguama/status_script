@@ -1,0 +1,4 @@
+# Devuelve la lectura de /dev/uinput (turbo de los trackballs y wrap-around).
+# 80-dotool.rules lo deja en 0620 y python-evdev necesita leer y escribir.
+# El 81 es para que se aplique después de esa regla.
+KERNEL=="uinput", SUBSYSTEM=="misc", MODE="0660"

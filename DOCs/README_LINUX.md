@@ -266,6 +266,7 @@ Archivos en `linux/` de este repo:
 sudo cp linux/70-corne-hid.rules /etc/udev/rules.d/
 sudo cp linux/71-corne-wheel.rules /etc/udev/rules.d/   # rueda del Corne (marca de scroll)
 sudo cp linux/72-trackball-turbo.rules /etc/udev/rules.d/ # trackballs (turbo)
+sudo cp linux/81-uinput-status-script.rules /etc/udev/rules.d/ # uinput, si está instalado dotool (turbo y wrap-around)
 sudo udevadm control --reload-rules && sudo udevadm trigger
 
 # Servicio de usuario (arranque automático al iniciar sesión)
