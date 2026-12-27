@@ -275,10 +275,23 @@ def actualizar_scroll_lock_ui():
 # ===============================================================
 # HID
 # ===============================================================
+def _pedir_capa(dev):
+    """Pregunta al Corne en qué capa está ('L'): el script arranca al iniciar
+    sesión y el teclado solo avisa cuando la capa cambia, así que sin esto el
+    indicador no sale hasta el siguiente cambio."""
+    try:
+        buf = [0] * 33
+        buf[1] = ord("L")
+        dev.write(buf)
+    except Exception as e:
+        logger.error(f"[HID] No se pudo pedir la capa actual: {e}")
+
+
 def escuchar_hid(dev):
     global alt_tab_menu_visible
     capa_actual = None
     print("[HID] Escuchando...")
+    _pedir_capa(dev)
 
     while True:
         try:
@@ -317,6 +330,7 @@ def escuchar_hid(dev):
             _set_dev_hid(dev)
             dictado_terminal.reenviar()
             logger.info("[HID] Corne reconectado")
+            _pedir_capa(dev)
             try:
                 qmk_cal.enviar_calibracion(dev)
             except Exception as e2:
